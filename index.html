@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Bonk Brawl</title>
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
+  <script type="module" crossorigin src="./index-BuAmNvMW.js"></script>
+  <link rel="modulepreload" crossorigin href="./three.core-DOG123A9.js">
+  <link rel="stylesheet" crossorigin href="./index-CMYPVhFw.css">
+</head>
+<body>
+  <div id="boot"><div class="logo small"><span>BONK</span><b>BRAWL</b></div><div class="bar"><i></i></div></div>
+
+  <div id="ui">
+    <!-- main menu -->
+    <section id="menu" class="screen">
+      <div class="profile" id="profile">
+        <div class="pf-top"><span class="pf-dot" id="pfDot"></span><span id="pfName">Bonker</span><button class="pf-edit" id="bName" aria-label="Change name">✎</button></div>
+        <div class="pf-lvl"><span class="lvl-badge" id="pfLevel">1</span><div class="xpbar"><i id="pfXp"></i></div></div>
+        <div class="pf-rank" id="pfRank"></div>
+      </div>
+      <div class="top-right"><button class="pill" id="bDaily">🎁 <span>DAILY</span></button><div class="coins"><i class="coin"></i><span class="coinCount">0</span></div></div>
+      <div class="menu-col">
+        <div class="logo"><span>BONK</span><b>BRAWL</b></div>
+        <div class="tagline">Punch. Grab. Throw them in the sea!</div>
+        <button id="bPlay" class="btn big pulse">PLAY</button>
+        <div class="row">
+          <button id="bOnline" class="btn mid alt3">🌐 PLAY WITH FRIENDS</button>
+          <button id="bDuo" class="btn mid alt">2P SAME SCREEN</button>
+        </div>
+        <div class="row">
+          <button id="bWard" class="btn mid alt2">WARDROBE <span class="dotnew hidden" id="wardNew"></span></button>
+          <button id="bRoad" class="btn mid buy">BRAWL ROAD</button>
+        </div>
+      </div>
+      <div class="quests" id="quests"></div>
+    </section>
+
+    <!-- online: create / join -->
+    <section id="online" class="screen hidden dim">
+      <div class="panel">
+        <h2>PLAY WITH FRIENDS</h2>
+        <label class="field">Your name <input id="nameIn" maxlength="14" autocomplete="off" spellcheck="false" /></label>
+        <button id="bHost" class="btn mid">CREATE ROOM</button>
+        <div class="or">or join a friend's room</div>
+        <div class="row"><input id="codeIn" class="code-in" maxlength="5" placeholder="CODE" autocomplete="off" spellcheck="false" /><button id="bJoin" class="btn mid alt">JOIN</button></div>
+        <div class="status" id="onlineStatus"></div>
+        <button id="bOnlineBack" class="btn small alt2">BACK</button>
+      </div>
+    </section>
+
+    <!-- lobby -->
+    <section id="lobby" class="screen hidden dim">
+      <div class="panel wide">
+        <h2>ROOM <span id="lobbyCode" class="code">-----</span></h2>
+        <div class="row"><button id="bCopy" class="btn small alt">📋 COPY INVITE LINK</button><button id="bCopyCode" class="btn small alt2">COPY CODE</button></div>
+        <div class="players" id="lobbyPlayers"></div>
+        <label class="check" id="botsRow"><input type="checkbox" id="botsIn" checked /> Fill empty spots with bots</label>
+        <div class="status" id="lobbyStatus"></div>
+        <div class="row"><button id="bStart" class="btn big">START</button></div>
+        <button id="bLeave" class="btn small alt2">LEAVE ROOM</button>
+      </div>
+    </section>
+
+    <!-- wardrobe -->
+    <section id="ward" class="screen hidden">
+      <div class="top-right"><div class="coins"><i class="coin"></i><span class="coinCount">0</span></div></div>
+      <div class="ward-panel">
+        <div class="tabs"><button class="tab on" data-tab="color">COLORS</button><button class="tab" data-tab="hat">HATS</button><button class="tab" data-tab="face">FACE</button><button class="tab" data-tab="box">BOXES <span class="dotnew hidden" id="boxNew"></span></button></div>
+        <div class="who" id="wardWho"></div>
+        <div class="grid" id="wardGrid"></div>
+        <div class="boxview hidden" id="boxView">
+          <div class="bigbox" id="bigBox">🎁</div>
+          <div id="boxInfo"></div>
+          <button id="bOpenBox" class="btn mid buy">OPEN</button>
+          <div class="odds">Common 60% · Rare 28% · Epic 10% · Legendary 2.5%<br />Duplicates give coins back.</div>
+        </div>
+        <button id="bWardBack" class="btn mid">DONE</button>
+      </div>
+    </section>
+
+    <!-- brawl road -->
+    <section id="road" class="screen hidden dim">
+      <div class="panel wide">
+        <h2>BRAWL ROAD</h2>
+        <div class="road-sub" id="roadSub"></div>
+        <div class="road" id="roadList"></div>
+        <button id="bRoadBack" class="btn mid">BACK</button>
+      </div>
+    </section>
+
+    <!-- in-match HUD -->
+    <section id="hud" class="hidden">
+      <div id="chips"></div>
+      <div id="feed"></div>
+      <div id="banner"></div>
+      <div id="sub"></div>
+      <div id="hint"></div>
+      <div id="weaponTag" class="hidden"></div>
+      <button id="bPause" class="icon-btn" aria-label="Pause">II</button>
+    </section>
+
+    <!-- pause -->
+    <section id="pause" class="screen hidden dim">
+      <div class="panel">
+        <h2>PAUSED</h2>
+        <button id="bResume" class="btn mid">RESUME</button>
+        <button id="bQuit" class="btn mid alt">MAIN MENU</button>
+        <div class="controls" id="controlsHelp"></div>
+      </div>
+    </section>
+
+    <!-- results -->
+    <section id="results" class="screen hidden dim">
+      <div class="panel">
+        <h2 id="resTitle">YOU WIN!</h2>
+        <div id="resPodium"></div>
+        <div id="resCoins"></div>
+        <div class="res-xp"><span class="lvl-badge" id="resLevel">1</span><div class="xpbar big"><i id="resXp"></i></div><span id="resXpText"></span></div>
+        <div id="resTrophy"></div>
+        <div id="resExtra"></div>
+        <button id="bAgain" class="btn big pulse">PLAY AGAIN</button>
+        <button id="bMenu" class="btn mid alt">MENU</button>
+      </div>
+    </section>
+
+    <!-- daily reward -->
+    <section id="daily" class="screen hidden dim">
+      <div class="panel wide">
+        <h2>DAILY REWARD</h2>
+        <div class="road-sub">Come back every day. Miss a day and the streak resets!</div>
+        <div class="days" id="days"></div>
+        <button id="bClaim" class="btn big pulse">CLAIM</button>
+        <button id="bDailyBack" class="btn small alt2">CLOSE</button>
+      </div>
+    </section>
+
+    <!-- reward reveal -->
+    <section id="reveal" class="screen hidden dim">
+      <div class="reveal-card" id="revealCard">
+        <div class="rv-rarity" id="rvRarity"></div>
+        <div class="rv-icon" id="rvIcon"></div>
+        <div class="rv-name" id="rvName"></div>
+        <div class="rv-sub" id="rvSub"></div>
+        <button id="bReveal" class="btn mid">NICE!</button>
+      </div>
+    </section>
+
+    <div id="toasts"></div>
+
+    <!-- touch controls -->
+    <div id="touch" class="hidden">
+      <div id="stickzone"></div>
+      <div id="stick"><div id="knob"></div></div>
+      <button id="bGrab" class="tbtn grab">GRAB</button>
+      <button id="bJump" class="tbtn jump">JUMP</button>
+      <button id="bPunch" class="tbtn punch">PUNCH</button>
+    </div>
+  </div>
+</body>
+</html>
